@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_navigation_graph"
+    app:startDestination="@id/HomeFragment">
+
+    <fragment
+        android:id="@+id/HomeFragment"
+        android:name="com.example.nav_graph.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_fragment_to_chooseRecieverFragment3"
+            app:destination="@id/chooseRecieverFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_in_right" />
+        <action
+            android:id="@+id/action_home_fragment_to_viewTransactionFragment2"
+            app:destination="@+id/viewTransactionFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_in_right" />
+        <action
+            android:id="@+id/action_home_fragment_to_viewBalanceFragment2"
+            app:destination="@id/viewBalanceFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_in_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/viewBalanceFragment"
+        android:name="com.example.nav_graph.ViewBalanceFragment"
+        android:label="View Balance"
+        tools:layout="@layout/fragment_view_balance" />
+    <fragment
+        android:id="@+id/chooseRecieverFragment"
+        android:name="com.example.nav_graph.ChooseRecieverFragment"
+        android:label="Select Reciever"
+        tools:layout="@layout/fragment_choose_reciever">
+        <action
+            android:id="@+id/action_chooseRecieverFragment_to_sendCashFragment"
+            app:destination="@id/sendCashFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_in_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/sendCashFragment"
+        android:name="com.example.nav_graph.SendCashFragment"
+        android:label="Send Cash- {recievername} "
+        tools:layout="@layout/fragment_send_cash">
+        <argument
+            android:name="recievername"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_sendCashFragment_to_bottomSheetDialogue"
+            app:destination="@id/bottomSheetDialogue" />
+        <action
+            android:id="@+id/action_sendCashFragment_to_HomeFragment"
+            app:destination="@id/HomeFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_in_right"
+            app:popUpTo="@id/HomeFragment"
+            app:popUpToInclusive="true" />
+        <deepLink
+            android:id="@+id/deepLink"
+            app:uri="https://www.nav_graph.com/{recievername}" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/viewTransactionFragment"
+        android:name="com.example.nav_graph.ViewTransactionFragment"
+        android:label="View Transactions"
+        tools:layout="@layout/fragment_view_transaction">
+        <action
+            android:id="@+id/action_viewTransactionFragment_to_sendCashFragment"
+            app:destination="@id/sendCashFragment">
+
+        </action>
+    </fragment>
+    <dialog
+        android:id="@+id/bottomSheetDialogue"
+        android:name="com.example.nav_graph.BottomSheetDialogue"
+        android:label="Dialogue"
+        tools:layout="@layout/fragment_bottom_sheet_dialogue">
+        <argument
+            android:name="recievername"
+            app:argType="string" />
+        <argument
+            android:name="amount"
+            app:argType="long" />
+    </dialog>
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.nav_graph.SettingsFragment"
+        android:label="Default Amount"
+        tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/aboutAppFragment"
+        android:name="com.example.nav_graph.AboutAppFragment"
+        android:label="About App......"
+        tools:layout="@layout/fragment_about_app" />
+    <action
+        android:id="@+id/action_global_aboutAppFragment"
+        app:destination="@id/aboutAppFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_in_right" />
+    <fragment
+        android:id="@+id/notificationFragment"
+        android:name="com.example.nav_graph.NotificationFragment"
+        android:label="Notification :)"
+        tools:layout="@layout/fragment_notification" />
+</navigation>
